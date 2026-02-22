@@ -71,7 +71,7 @@ class MemoryClient:
             raise ValueError("Mem0 API Key not provided. Please provide an API Key.")
 
         # Create MD5 hash of API key for user_id
-        self.user_id = hashlib.md5(self.api_key.encode()).hexdigest()
+        self.user_id = hashlib.sha256(self.api_key.encode()).hexdigest()
 
         if client is not None:
             self.client = client
@@ -992,7 +992,7 @@ class AsyncMemoryClient:
             raise ValueError("Mem0 API Key not provided. Please provide an API Key.")
 
         # Create MD5 hash of API key for user_id
-        self.user_id = hashlib.md5(self.api_key.encode()).hexdigest()
+        self.user_id = hashlib.sha256(self.api_key.encode()).hexdigest()
 
         if client is not None:
             self.async_client = client
@@ -1037,7 +1037,7 @@ class AsyncMemoryClient:
                     "Mem0-User-ID": self.user_id,
                 },
                 params=params,
-            )
+, timeout=30)
             data = response.json()
 
             response.raise_for_status()

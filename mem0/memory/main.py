@@ -1081,7 +1081,7 @@ class Memory(MemoryBase):
         memory_id = str(uuid.uuid4())
         metadata = metadata or {}
         metadata["data"] = data
-        metadata["hash"] = hashlib.md5(data.encode()).hexdigest()
+        metadata["hash"] = hashlib.sha256(data.encode()).hexdigest()
         metadata["created_at"] = datetime.now(pytz.timezone("US/Pacific")).isoformat()
 
         self.vector_store.insert(
@@ -1153,7 +1153,7 @@ class Memory(MemoryBase):
         new_metadata = deepcopy(metadata) if metadata is not None else {}
 
         new_metadata["data"] = data
-        new_metadata["hash"] = hashlib.md5(data.encode()).hexdigest()
+        new_metadata["hash"] = hashlib.sha256(data.encode()).hexdigest()
         new_metadata["created_at"] = existing_memory.payload.get("created_at")
         new_metadata["updated_at"] = datetime.now(pytz.timezone("US/Pacific")).isoformat()
 
@@ -2143,7 +2143,7 @@ class AsyncMemory(MemoryBase):
         memory_id = str(uuid.uuid4())
         metadata = metadata or {}
         metadata["data"] = data
-        metadata["hash"] = hashlib.md5(data.encode()).hexdigest()
+        metadata["hash"] = hashlib.sha256(data.encode()).hexdigest()
         metadata["created_at"] = datetime.now(pytz.timezone("US/Pacific")).isoformat()
 
         await asyncio.to_thread(
@@ -2233,7 +2233,7 @@ class AsyncMemory(MemoryBase):
         new_metadata = deepcopy(metadata) if metadata is not None else {}
 
         new_metadata["data"] = data
-        new_metadata["hash"] = hashlib.md5(data.encode()).hexdigest()
+        new_metadata["hash"] = hashlib.sha256(data.encode()).hexdigest()
         new_metadata["created_at"] = existing_memory.payload.get("created_at")
         new_metadata["updated_at"] = datetime.now(pytz.timezone("US/Pacific")).isoformat()
 

@@ -1037,6 +1037,7 @@ class AsyncMemoryClient:
                     "Mem0-User-ID": self.user_id,
                 },
                 params=params,
+                timeout=30
             )
             data = response.json()
 
